@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction Model</title>
+    <link href="https://fonts.googleapis.com/css2?family=Georgia&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='diabetes1.jpg') }}");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 25%;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(1px);
+        }
+        .sidebar h2 {
+            color: #333;
+            font-size: 1.8em;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .sidebar p {
+            color: #555;
+            font-size: 1em;
+            line-height: 1.6;
+        }
+       
+        
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        h1 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 15px;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+        }
+        form {
+            width: 90%;
+            max-width: 450px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            font-family: 'Arial', sans-serif;
+            font-size: 1em;
+            background: rgba(255, 255, 255, 0.95);
+        }
+        button {
+            width: 95%;
+            padding: 12px;
+            background-color: #449947;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #4bf04b; /* Light green */
+        }
+        #predi {
+            color: black;
+            font-size: 1.2em;
+            margin-top: 15px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>About</h2>
+        <p>This model helps predict the likelihood of diabetes based on your health data. Fill in the details to get your risk prediction.</p>
+    </div>
+
+    <div class="main">
+        <h1>Diabetes Prediction Model</h1>
+        <form action="/predict" method="post">
+            <input type="text" name="pregnancies" placeholder="Number of pregnancies" required>
+            <input type="text" name="glucose" placeholder="Glucose Level" required>
+            <input type="text" name="blood_pressure" placeholder="Blood Pressure Level" required>
+            <input type="text" name="skin_thickness" placeholder="Skin Thickness" required>
+            <input type="text" name="insulin" placeholder="Insulin Level" required>
+            <input type="text" name="bmi" placeholder="BMI" required>
+            <input type="text" name="dpf" placeholder="Diabetes Pedigree Function" required>
+            <input type="text" name="age" placeholder="Age" required>
+            <button type="submit">Predict</button>
+        </form>
+        <h1 id="predi">{{ prediction_text }}</h1>
+    </div>
+</body>
+</html>
